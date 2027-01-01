@@ -19,6 +19,7 @@ sits is in [CONTROLS.md](CONTROLS.md). Page numbers (p.) are the printed pages o
 | Set pattern length | FUNCTION + STEP | FUNCTION and button 9 |
 | Pick a pattern | PATTERN 1-8, then A or B | white keys, then buttons 100 / 200 |
 | Pick a pattern group | PATTERN GROUP knob | middle row |
+| Random pattern | START/STOP + CLEAR together (RAND), per Sweetwater | far left |
 | Erase a pattern | PATTERN button + CLEAR | far left, upper |
 | Tap in the timing | TAP (= WRITE/NEXT) | bottom far right |
 | Delete / insert in a track | FUNCTION + DEL (C#) / INS (D#) | black keys |
@@ -106,7 +107,8 @@ Turn TUNE until it reads 220 Hz. Notes sound an octave higher in this mode.
 These are printed on the panel, or asked for by the guide, without a clear description. Check on the unit
 before relying on a guess.
 
-- **RAND** (line joining CLEAR and START/STOP): not mentioned.
+- **RAND** (line joining CLEAR and START/STOP): not in the guide. Sweetwater's TD-3 getting started article says
+  pressing both together makes a random pattern. Not yet tried on this unit.
 - **CH, COPY, PASTE** (black keys F#, G#, A#): not mentioned.
 - **TRIPLET** (button 0): named, but no steps given.
 - **BAR** (under FUNCTION), **D.C., D.S., segno** and the 9 / 0 / 100 / 200 numbering: not explained. The

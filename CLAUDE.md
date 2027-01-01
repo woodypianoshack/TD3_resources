@@ -14,11 +14,15 @@ docs/                Our own notes (committed, public). No copied manual text.
   OPERATION.md         Which buttons to press: quick finder, modes, procedures, gaps in the manual.
 scripts/
   convert_manual.py    PDF -> Markdown, English sections only (needs poppler's pdftotext).
+  convert_web.py       Saved web pages / one-page PDFs -> Markdown (needs markdownify, beautifulsoup4).
 reference/           GITIGNORED. Manufacturer material, local only.
   behringer/
     AE2_CREA-PROD_QSG_..._TD-3-BK_WW_2026-04-11.pdf   Quick Start Guide (multilingual).
     TD-3_Quick_Start_Guide_EN.md                      English text, word for word, with page markers.
     CONTROLS.png, OPERATION.png                       Panel pictures grabbed from the PDF.
+  web-articles/        Third-party guides, saved with their Markdown conversions.
+    sweetwater-td3-getting-started.md   Setup, sync, patterns, tracks, random pattern.
+    TD-3-Programming.md                 One-page pattern writing guide (airainfo.org).
 index.html           (not made yet) the cheat sheet; keep it at the repo root, self-contained.
 ```
 
@@ -37,6 +41,9 @@ index.html           (not made yet) the cheat sheet; keep it at the repo root, s
   wording. Cite the printed page (from the `<!-- PDF page ... -->` markers).
 - The guide is only a Quick Start Guide and leaves gaps (listed at the end of `docs/OPERATION.md`). Say when an
   answer is not in it; check online if needed and say where the answer came from.
+- `reference/web-articles/` fills some gaps; name the source. Where it disagrees with the manual, trust the manual:
+  Sweetwater says TRANSPOSE UP enters notes and DOWN triplets in TIME MODE, but the manual and the airainfo sheet
+  have DOWN/STEP = note, UP/TRIPLET = tie, button 100 = rest.
 - The manual has some slips: it calls the DISTORTION knob DRIVE.
 
 ## Rebuilding the manual conversion
