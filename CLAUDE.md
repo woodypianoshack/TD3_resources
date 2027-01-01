@@ -1,8 +1,8 @@
 # TD3_resources
 
 Helping the owner learn and use the **Behringer TD-3** (analog bass line synth and 16-step sequencer, a clone of
-the Roland TB-303), and later building an HTML cheat sheet to publish on GitHub (public repo and GitHub Pages,
-like the other *_resources repos).
+the Roland TB-303), plus an HTML cheat sheet published on GitHub (public repo woodypianoshack/TD3_resources and
+GitHub Pages, like the other *_resources repos).
 
 ## Layout
 
@@ -23,11 +23,15 @@ reference/           GITIGNORED. Manufacturer material, local only.
   web-articles/        Third-party guides, saved with their Markdown conversions.
     sweetwater-td3-getting-started.md   Setup, sync, patterns, tracks, random pattern.
     TD-3-Programming.md                 One-page pattern writing guide (airainfo.org).
-index.html           (not made yet) the cheat sheet; keep it at the repo root, self-contained.
+index.html           The public page (guide, cheatsheet, panel map, search); hand-edited, self-contained.
+                     Data is in the JS: CTL (controls), PARTS and OTHER (pattern programming guide), SHEET (cheatsheet).
+                     Live (once pushed): https://woodypianoshack.github.io/TD3_resources/
 ```
 
 ## Rules
 
+- **Always trust the manual over web resources** (the owner's rule). Use web guides only to fill gaps the manual
+  leaves, and name the source.
 - **Never commit anything from `reference/`** (or any PDF or panel screenshot): it is Behringer copyright. Check
   `git status` before any commit.
 - `docs/` and the cheat sheet are public: write in our own words, never paste manual text.

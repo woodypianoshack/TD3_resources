@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behringer TD-3 Reference: pattern programming, controls, panel</title>
+<meta name="description" content="Unofficial step-by-step guide and cheatsheet for the Behringer TD-3 bass synth.">
+<style>
+:root{--acid:#d7ff1f;--ink:#101010;--paper:#dcdcd6;--card:#f4f4ef;--hold:#ff3d9a;--mute:#50504b;
+ --head:"Avenir Next Condensed","Bahnschrift SemiCondensed","Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--paper) radial-gradient(#0000001c 1px,transparent 1.4px) 0 0/7px 7px;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:6px solid var(--acid)}
+.bar{max-width:1100px;margin:auto;padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{margin:0;font:800 30px/1 var(--head);text-transform:uppercase;letter-spacing:.01em}
+h1 b{background:var(--acid);color:var(--ink);padding:0 8px;margin-right:6px}
+#q{margin-left:auto;font:16px var(--mono);padding:7px 10px;border:2px solid #fff;background:#000;color:#fff;min-width:0;width:260px}
+#q:focus{border-color:var(--acid);outline:0}
+nav{width:100%;display:flex;gap:4px;overflow-x:auto}
+nav button{font:800 17px var(--head);text-transform:uppercase;border:0;background:#2b2b2b;color:#fff;padding:8px 18px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--acid);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:18px 14px 40px}
+h2{font:800 28px/1.1 var(--head);text-transform:uppercase;margin:28px 0 10px}
+h2:first-child{margin-top:0}
+h3{font:800 20px/1.2 var(--head);text-transform:uppercase;margin:0 0 8px;background:var(--ink);color:var(--acid);padding:6px 10px}
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px;margin:0 0 20px}
+.card>h3{margin:-14px -14px 12px}
+p{margin:.4em 0}
+.note{font-size:14px;color:var(--mute)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hold);outline-offset:2px}
+kbd{font:700 .86em var(--mono);background:var(--ink);color:#fff;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.tag{display:inline-block;font:700 11px var(--mono);text-transform:uppercase;border:2px solid var(--ink);padding:0 5px;vertical-align:middle}
+.tag.m{background:var(--acid)}
+.tag.c{background:#fff;color:var(--ink);border-style:dashed}
+
+.tw{overflow-x:auto;margin:10px 0}
+.chart{min-width:440px;table-layout:fixed;font:700 14px var(--mono);text-align:center;background:#fff}
+.chart td,.chart th{border:2px solid var(--ink);padding:4px 2px;text-align:center}
+.chart th:first-child,.chart td:first-child{width:84px;text-align:left;padding-left:6px}
+.blank td{height:30px}
+.ops td,.ops th{border-bottom:2px solid #0002}
+.ops th{font:800 15px var(--head);text-transform:uppercase}
+.ops td:first-child{width:34px;font:800 20px var(--head)}
+.ops td:nth-child(2){width:46%;font-weight:400}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;padding:0;list-style:none}
+.toc button,.print{font:800 16px var(--head);text-transform:uppercase;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
+@media(max-width:640px){
+ .ops thead{display:none}.ops tr{display:grid;grid-template-columns:34px 1fr}
+ .ops td:nth-child(2){width:auto}.ops td:nth-child(3){grid-column:2;border:0;border-bottom:2px solid #0002;color:var(--mute);padding-top:0}.ops td:nth-child(2){border:0}.ops td:first-child{grid-row:span 2}
+}
+.scroll{overflow-x:auto;border:3px solid var(--ink);background:#c9cbcc}
+svg{display:block;width:100%;min-width:720px;height:auto;font-family:var(--head);font-weight:700}
+svg .c{cursor:default}
+#map svg .c{cursor:pointer}
+svg .hit{fill:#f7f7f4;stroke:#101010;stroke-width:2}
+svg .dk .hit{fill:#6d7072}
+svg .press .hit{fill:var(--acid);stroke-width:4}
+svg .hold .hit{fill:var(--hold);stroke-width:4}
+svg .press .halo,svg .hold .halo,svg .sel .halo{display:block}
+svg .halo{display:none;fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:6 4}
+svg .hold .halo{stroke:#b0005c}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);margin-right:5px;vertical-align:-2px}
+
+.cols{columns:2 440px;column-gap:20px}
+.cols .card{break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:2px solid #0002;padding:6px 4px;text-align:left;vertical-align:top}
+td:first-child{width:38%;font-weight:700}
+tr.flash,.flash{background:var(--acid)!important}
+#info{min-height:90px}.ctrl{margin-bottom:12px}
+[hidden]{display:none!important}
+#results .card{cursor:pointer}
+footer{max-width:1100px;margin:auto;padding:0 14px 40px;font-size:13px;color:var(--mute)}
+@media(max-width:640px){
+ h1{font-size:24px}nav button{flex:1;padding:7px 4px;font-size:15px;white-space:normal;line-height:1.1}#q{width:100%;margin:0}
+}
+@media print{
+ header nav,#q,.toc,.print{display:none}header{position:static}body{background:#fff;font-size:12px}
+ .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <h1><b>TD-3</b>Reference</h1>
+  <input id="q" type="search" placeholder="Search: slide, tempo, erase…" aria-label="Search this page">
+  <nav role="tablist">
+   <button role="tab" data-tab="make">Pattern programming</button>
+   <button role="tab" data-tab="sheet">Quick reference</button>
+   <button role="tab" data-tab="map">Panel layout</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section id="make">
+ <h2>Pattern programming</h2>
+ <p>A pattern is entered in <strong>Pattern Write</strong> mode in three passes. This is the method of the original Roland TB-303, which the TD-3 follows.</p>
+ <ol>
+  <li><strong>Pitch:</strong> the notes only, in the order they are to sound, with no rhythm.</li>
+  <li><strong>Timing:</strong> for each step, one of note, tie or rest. Ties are entered here, not afterwards.</li>
+  <li><strong>Accent and slide:</strong> added to individual notes.</li>
+ </ol>
+ <ul class="toc" id="toc"></ul>
+ <p class="note">Only a <em>note</em> step takes the next pitch. For example, the timing <em>note, tie, rest, note</em> uses two pitches: the first sounds for two steps, then a silent step, then the second.</p>
+ <div id="parts"></div>
+ <h2>Other methods</h2>
+ <div id="other"></div>
+ <h2>Blank pattern chart</h2>
+ <div class="card" id="blankcard"><p>For planning a pattern before entering it.</p><div class="tw" id="blank"></div><button class="print" onclick="print()">Print this page</button></div>
+</section>
+
+<section id="sheet" hidden>
+<div class="cols" id="cards"></div>
+</section>
+
+<section id="map" hidden>
+ <h2>Panel layout</h2>
+ <p>Select a control to see its function. This is a simplified drawing of the top of the unit.</p>
+ <div class="scroll" id="mscroll"></div>
+ <div class="card" id="info" style="margin-top:16px" aria-live="polite">No control selected.</div>
+ <div class="card"><h3>All controls</h3><table id="ctable"></table></div>
+ <div class="card"><h3>Back panel, as seen from behind</h3><table id="rear"></table></div>
+</section>
+
+<section id="results" hidden></section>
+</main>
+
+<footer>
+ <p><span class="tag m">Manual</span> comes from Behringer's TD-3 Quick Start Guide, in our own words; page numbers (p.) are its printed pages.
+ <span class="tag c">Community</span> is <em>not</em> in that guide and has not been tried on a unit yet, so treat it as a lead. Where the two disagree, the manual wins.</p>
+ <p>Community sources: <a href="https://www.sweetwater.com/sweetcare/articles/behringer-td-3-getting-started/">Sweetwater getting started</a>,
+ <a href="https://airainfo.org/files/TD-3-Programming.pdf">airainfo pattern sheet</a>, <a href="https://www.joit.de/behringer-td-3-mo-manual">joit.de TD-3-MO notes</a> (written for the sister model).</p>
+ <p><strong>Unofficial, fan-produced and AI-generated.</strong> Not affiliated with, authorised or endorsed by Behringer, Music Tribe, Empower Tribe or Roland Corporation. Written by Claude, Anthropic's AI assistant, and not verified on a unit: errors are possible, so check the official manual. Provided as is, without warranty.</p>
+ <p>Behringer and TD-3 are trademarks of their respective owner; Roland and TB-303 are trademarks of Roland Corporation. © 2027 Woody Piano Shack. <a href="https://github.com/woodypianoshack/TD3_resources">Source on GitHub</a>.</p>
+</footer>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const M='<span class="tag m">Manual</span>', C='<span class="tag c">Community</span>';
+
+/* id, name, what it does, where */
+const CTL=[
+['tune','TUNE','Oscillator pitch, about an octave either way from the centre.','Top row'],
+['cutoff','CUTOFF','Filter frequency. Low is dull and deep, high is bright.','Top row'],
+['reso','RESONANCE','Boosts the sound at the cutoff point: the squelch. Self-oscillates near maximum.','Top row'],
+['env','ENVELOPE','How far the envelope moves the filter on each note.','Top row'],
+['decay','DECAY','How long that filter movement takes to fall back.','Top row'],
+['accent','ACCENT knob','How strong accented notes are. Does nothing to other notes.','Top row'],
+['filt','FILTER IN','Input: send external audio through the filter instead of the oscillator.','Top row, 3.5 mm'],
+['sync','SYNC IN','Input: external clock and start/stop.','Top row, 3.5 mm'],
+['cv','CV OUT','Output: pitch voltage, 1 volt per octave.','Top row, 3.5 mm'],
+['gate','GATE OUT','Output: gate signal.','Top row, 3.5 mm'],
+['phones','PHONES','Headphone output. Turn the volume down first.','Top row, 3.5 mm'],
+['dist','DISTORTION knob','Amount of distortion. Needs the switch ON. The manual also calls it DRIVE.','Top row'],
+['tone','TONE','Distortion tone. Needs the switch ON.','Top row'],
+['level','LEVEL','Distortion output level. Needs the switch ON.','Top row'],
+['tempo','TEMPO','Playback speed. Ignored when synced to an external clock.','Middle row, far left'],
+['wave','WAVEFORM','Left is sawtooth, right is pulse (square).','Middle row'],
+['group','TRACK / PATTERN GROUP','Picks track 1–7, or pattern group I–IV (1–2 = I, 3–4 = II, 5–6 = III, 7 = IV).','Middle row'],
+['mode','MODE','Clockwise from top of labels: TRACK WRITE, TRACK PLAY, PATTERN PLAY, PATTERN WRITE (lowest).','Middle row'],
+['pled','Power LED','Lit when powered and switched on.','Above the logo'],
+['distsw','DISTORTION switch','Turns the distortion on or bypasses it.','Middle row, right'],
+['volume','VOLUME','Level of the line output and headphones.','Middle row, far right'],
+['clear','CLEAR','With a pattern button: erase that pattern. While playing in pattern write: metronome for tapping. In tracks: back to start, and mark the last pattern.','Far left, upper'],
+['start','START / STOP','Starts and stops patterns and tracks.','Far left, lower'],
+['pitch','PITCH MODE','Enter and check notes. In pattern play, hold it and press a key to transpose.','Second block, upper'],
+['func','FUNCTION','Returns to normal mode. Hold it for length, delete and insert.','Second block, lower'],
+['k1','1 · C','Note C. Pattern 1. Sync: clock source INT.','Keyboard'],
+['cs','C♯ · DEL','Note C♯. With FUNCTION in track write: delete.','Keyboard, black key'],
+['k2','2 · D','Note D. Pattern 2. Sync: MIDI.','Keyboard'],
+['ds','D♯ · INS','Note D♯. With FUNCTION in track write: insert.','Keyboard, black key'],
+['k3','3 · E','Note E. Pattern 3. Sync: USB.','Keyboard'],
+['k4','4 · F','Note F. Pattern 4. Sync: TRIG.','Keyboard'],
+['fs','F♯ · CH','Note F♯. The CH label is not explained in the manual.','Keyboard, black key'],
+['k5','5 · G','Note G. Pattern 5. Sync rate: 1PPS.','Keyboard'],
+['gs','G♯ · COPY','Note G♯. Copy is not explained in the manual.','Keyboard, black key'],
+['k6','6 · A','Note A (tuning note). Pattern 6. Sync rate: 2PPQ.','Keyboard'],
+['as','A♯ · PASTE','Note A♯. Paste is not explained in the manual.','Keyboard, black key'],
+['k7','7 · B','Note B. Pattern 7. Sync rate: 24PPQ.','Keyboard'],
+['k8','8 · high C','High C. Pattern 8. Sync rate: 48PPQ.','Keyboard'],
+['b9','DOWN · STEP · note (9)','Pitch mode: hold for octave down. Time mode: NOTE. Held FUNCTION: set pattern length.','Right of keyboard, 1st'],
+['b0','UP · triplet · tie (0)','Pitch mode: hold for octave up. Time mode: TIE. Also marked for triplets.','Right of keyboard, 2nd'],
+['b100','ACCENT · A · rest (100)','Pitch mode: accent. Time mode: REST. Normal mode: pattern section A.','Right of keyboard, 3rd'],
+['b200','SLIDE · B (200)','Pitch mode: slide. Normal mode: pattern section B.','Right of keyboard, 4th'],
+['time','TIME MODE','Enter and check the rhythm.','Separate button above SLIDE'],
+['back','BACK','Step back one note. With WRITE/NEXT: sync settings.','Far right, upper'],
+['write','WRITE / NEXT · TAP','Next note or step, add a pattern to a track, or tap in rhythm.','Far right, lower']];
+const BY=Object.fromEntries(CTL.map(c=>[c[0],c]));
+
+/* ---------- panel drawing ---------- */
+function panel(box='48 35 1070 540'){
+ const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||13}" fill="${o.f||'#101010'}">${s}</text>`;
+ const g=(id,body,cls='')=>`<g class="c ${cls}" data-id="${id}" tabindex="-1"><title>${BY[id][1]}</title>${body}</g>`;
+ const knob=(id,x,y,r,label,ang=0)=>g(id,`<circle class="halo" cx="${x}" cy="${y}" r="${r+9}"/><circle class="hit" cx="${x}" cy="${y}" r="${r}"/><line class="ptr" x1="${x}" y1="${y}" x2="${x}" y2="${y-r+3}" stroke="#101010" stroke-width="5" transform="rotate(${ang} ${x} ${y})"/>`)+(label?t(x,y-r-14,label):'');
+ const btn=(id,x,y,w,h,label,ly,cls='',lf)=>g(id,`<rect class="halo" x="${x-w/2-6}" y="${y-6}" width="${w+12}" height="${h+12}"/><rect class="hit" x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="2"/>`,cls)+(label?t(x,ly,label,{f:lf,s:12}):'');
+ let s=`<svg viewBox="${box}" role="img" aria-label="TD-3 panel">`;
+ s+='<rect x="52" y="40" width="1062" height="530" rx="10" fill="#c9cbcc" stroke="#101010" stroke-width="3"/>';
+ s+=t(70,72,'TD-3',{a:'start',s:28})+t(1100,72,'ANALOG BASS LINE',{a:'end',s:18});
+ [['tune',117],['cutoff',201],['reso',286],['env',371],['decay',456],['accent',541],['dist',880],['tone',965],['level',1050]].forEach(([id,x])=>s+=knob(id,x,158,28,id==='reso'?'RESONANCE':id==='env'?'ENVELOPE':id==='dist'?'DISTORTION':id.toUpperCase()));
+ [['filt',607,'FILT'],['sync',659,'SYNC'],['cv',710,'CV'],['gate',762,'GATE'],['phones',813,'PHONES']].forEach(([id,x,l])=>s+=g(id,`<circle class="halo" cx="${x}" cy="118" r="22"/><circle class="hit" cx="${x}" cy="118" r="14"/><circle cx="${x}" cy="118" r="6" fill="#101010"/>`)+t(x,150,l,{s:11}));
+ s+=knob('tempo',117,282,40,'TEMPO')+knob('group',372,282,38,'',-135)+t(372,215,'TRACK / GROUP')+knob('mode',541,282,38,'MODE',135)+knob('volume',1050,282,40,'VOLUME');
+ [['1',-135],['2',-90],['3',-45],['4',0],['5',45],['6',90],['7',135]].forEach(([n,a])=>{const r=a*Math.PI/180;s+=t(372+54*Math.sin(r),287-54*Math.cos(r)+(n==='4'?3:0),n,{s:12})});
+ s+=t(603,249,'TRK WRITE',{a:'start',s:11})+t(603,273,'TRK PLAY',{a:'start',s:11})+t(603,303,'PAT PLAY',{a:'start',s:11})+t(603,328,'PAT WRITE',{a:'start',s:11});
+ const sw=(id,x,label)=>t(x,240,label)+g(id,`<rect class="halo" x="${x-31}" y="268" width="62" height="30"/><rect class="hit" x="${x-25}" y="274" width="50" height="18"/><rect x="${x-23}" y="276" width="22" height="14" fill="#101010"/>`);
+ s+=sw('wave',233,'WAVEFORM')+sw('distsw',933,'DISTORTION');
+ s+=g('pled','<circle class="halo" cx="775" cy="240" r="16"/><circle class="hit" cx="775" cy="240" r="8"/>');
+ s+='<line x1="56" x2="1110" y1="340" y2="340" stroke="#101010" stroke-width="2"/>';
+ s+='<rect x="66" y="430" width="102" height="126" fill="#101010"/><rect x="1004" y="430" width="92" height="126" fill="#101010"/>';
+ s+=btn('clear',117,398,48,28,'CLEAR',386)+btn('start',117,458,48,48,'START/STOP',535,'','#fff');
+ s+=btn('pitch',235,398,48,28,'PITCH MODE',386)+btn('func',216,458,34,48,'FUNCTION',446);
+ const notes=['C','D','E','F','G','A','B','C'];
+ for(let i=0;i<8;i++){const x=326+i*58;s+=btn('k'+(i+1),x,458,28,48,notes[i],527)+t(x,546,i+1,{s:16})}
+ [['cs',355,'C♯','DEL'],['ds',413,'D♯','INS'],['fs',529,'F♯','CH'],['gs',587,'G♯','COPY'],['as',645,'A♯','PASTE']].forEach(([id,x,n,l])=>{s+=t(x,368,n)+btn(id,x,376,28,48,l,442,'dk')});
+ s+=btn('b9',791,458,28,48,'STEP',527)+btn('b0',849,458,28,48,'3-PLET',527)+btn('b100',907,458,28,48,'A',527)+btn('b200',965,458,28,48,'B',527);
+ s+=t(791,428,'DOWN',{s:12})+t(849,428,'UP',{s:12})+t(907,428,'ACCENT',{s:12})+t(965,428,'SLIDE',{s:12});
+ s+=t(791,446,'● note',{s:12})+t(849,446,'○ tie',{s:12})+t(907,446,'– rest',{s:12});
+ s+=btn('time',965,378,48,26,'TIME MODE',366);
+ s+=btn('back',1050,398,48,28,'BACK',386)+btn('write',1050,458,48,48,'WRITE/NEXT',527,'','#fff')+t(1050,546,'TAP',{f:'#fff',s:12});
+ return s+'</svg>';
+}
+
+/* ---------- pattern guide ---------- */
+const K=s=>`<kbd>${s}</kbd>`;
+const BTN='48 345 1070 225';
+/* rows: [action, result or note] */
+const PARTS=[
+{id:'prepare',title:'1. Preparation',box:'48 196 1070 374',press:['mode','group','func','k1','k2','k3','k4','k5','k6','k7','k8','b100','b200','b9','clear'],hold:[],rows:[
+ ['Set MODE to <strong>PATTERN WRITE</strong> (lowest position). Make sure the sequencer is stopped.',`${M} p.56`],
+ ['Set the TRACK / PATTERN GROUP knob to the group you want (I to IV).','Group I is position 1 or 2, II is 3 or 4, III is 5 or 6, IV is 7.'],
+ [`Press ${K('FUNCTION')}.`,'The NORMAL MODE LED lights.'],
+ [`Press a pattern button (${K('1')} to ${K('8')}), then ${K('A')} or ${K('B')}.`,'Selects the pattern. Press both even if already lit.'],
+ [`Hold that pattern button and press ${K('CLEAR')}.`,'Erases the pattern. Check that nothing in it is wanted.'],
+ [`Hold ${K('FUNCTION')} and press ${K('STEP')} once for each step.`,'Sets the length, up to 16 steps. If omitted the length is 16.']]},
+{id:'pitch',title:'2. Pitch entry',box:BTN,press:['pitch','k1','k2','k3','k4','k5','k6','k7','k8','cs','ds','fs','gs','as','func'],hold:['b0','b9'],rows:[
+ [`Press ${K('PITCH MODE')}.`,'Its LED lights.'],
+ ['Play the notes on the keyboard, one after another, in the order they are to sound.','One pitch for each note step. No rhythm yet, and nothing for ties or rests.'],
+ [`For another octave, hold ${K('UP')} or ${K('DOWN')} while pressing the note.`,''],
+ [`Press ${K('FUNCTION')}.`,`Returns to normal mode. ${M} p.56–57`],
+ [`To check: press ${K('PITCH MODE')}, then ${K('WRITE/NEXT')} once per note. Finish with ${K('FUNCTION')}.`,`For a wrong note, press ${K('BACK')} and then the correct key. ${M} p.57`]]},
+{id:'timing',title:'3. Timing entry',box:BTN,press:['time','b9','b0','b100'],hold:[],rows:[
+ [`Press ${K('TIME MODE')}.`,'Its LED lights. No sound is produced in this mode.'],
+ [`For each step in turn press ${K('note')}, ${K('tie')} or ${K('rest')}.`,'Note = button 9, tie = button 0, rest = button 100. After the last step the unit leaves TIME MODE by itself.'],
+ [`To check: press ${K('TIME MODE')}, then ${K('WRITE/NEXT')} through the steps.`,`The LEDs show note, tie or rest. To correct, press TIME MODE again and enter all steps. ${M} p.57`]]},
+{id:'accent',title:'4. Accent and slide',box:BTN,press:['pitch','b100','b200','func'],hold:['write'],rows:[
+ [`Press ${K('PITCH MODE')}.`,'WRITE/NEXT now moves through the notes (not the steps, so ties and rests are skipped).'],
+ [`Press ${K('WRITE/NEXT')} until you reach the note to change, and <strong>keep holding</strong> on that press.`,''],
+ [`While holding, press ${K('ACCENT')} and/or ${K('SLIDE')}. Release.`,'Pressing the same button again while holding removes it. Slide glides from this note into the next.'],
+ ['Repeat for any other notes.',''],
+ [`Press ${K('FUNCTION')}.`,`A slide on the last note of a pattern carries into the next one, or back to the start. ${M} p.57–58`]]},
+{id:'play',title:'5. Playback',box:BTN,press:['func','start'],hold:[],rows:[
+ [`Press ${K('FUNCTION')}, then ${K('START/STOP')}.`,`The pattern repeats. Adjust TEMPO, CUTOFF, RESONANCE, ENVELOPE, DECAY and ACCENT. ${M} p.57`],
+ [`Press ${K('START/STOP')} to stop, then set MODE to <strong>PATTERN PLAY</strong>.`,`Protects the pattern against accidental erasure. ${M} p.58`]]}];
+
+const OTHER=[
+{id:'tap',title:'Timing by tapping',intro:'Replaces pass 2. The notes are entered first, as above.',rows:[
+ [`Press ${K('FUNCTION')}, then ${K('START/STOP')}.`,`The pattern runs. ${M} p.57`],
+ [`Press ${K('CLEAR')}.`,'A metronome sounds, with an accented first beat.'],
+ [`Tap the rhythm on ${K('TAP')} (the WRITE/NEXT button). Hold it to sustain a note.`,'Lower the TEMPO if necessary. Repeat from CLEAR until correct.']]},
+{id:'random',title:'Random pattern '+C,intro:'Overwrites the selected pattern. Select it as in part 1, steps 1 to 4.',rows:[
+ [`Press ${K('CLEAR')} and ${K('START/STOP')} together.`,'The panel links the two buttons with a line labelled RAND.'],
+ [`Edit the result as in passes 2 to 4.`,'']]},
+{id:'copy',title:'Copying a pattern '+C,intro:'In Pattern Write mode. Try it only on patterns that can be lost.',rows:[
+ [`Select the source pattern, then hold ${K('FUNCTION')} and press ${K('COPY')} (G♯).`,''],
+ [`Select an unused pattern, then hold ${K('FUNCTION')} and press ${K('PASTE')} (A♯).`,'']]},
+{id:'computer',title:'Computer editor '+C,intro:'Behringer’s SynthTribe application (called SynthTool in older guides), over USB. No driver is needed (manual p.38). Screen names may differ between versions.',rows:[
+ ['Open <strong>Sequencer</strong> and choose the pattern group, section and number.',''],
+ ['Set the length and click in the notes.','Double-click changes note length; right-click adds accent or slide.'],
+ ['Click <strong>Store</strong>.','Overwrites the chosen pattern. Recall loads a pattern from the unit.']]}];
+
+const table=(id,rows)=>`<table class="ops"><thead><tr><th>Step</th><th>Action</th><th>Result / notes</th></tr></thead><tbody>${rows.map((r,i)=>`<tr id="${id}-${i}"><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+$('#parts').innerHTML=PARTS.map(p=>`<div class="card" id="p-${p.id}"><h3>${p.title}</h3><div class="scroll" data-part="${p.id}">${panel(p.box)}</div><div class="legend"><span><i style="background:var(--acid)"></i>used in this part</span>${p.hold.length?'<span><i style="background:var(--hold)"></i>held down</span>':''}</div>${table(p.id,p.rows)}</div>`).join('');
+PARTS.forEach(p=>document.querySelectorAll(`[data-part="${p.id}"] .c`).forEach(e=>{e.classList.toggle('press',p.press.includes(e.dataset.id));e.classList.toggle('hold',p.hold.includes(e.dataset.id))}));
+$('#other').innerHTML=OTHER.map(o=>`<div class="card" id="p-${o.id}"><h3>${o.title}</h3><p>${o.intro}</p>${table(o.id,o.rows)}</div>`).join('');
+$('#toc').innerHTML=[...PARTS,{id:'tap',title:'Other methods'}].map(p=>`<li><button data-go="p-${p.id}">${p.title}</button></li>`).join('');
+$('#toc').onclick=e=>{const b=e.target.closest('button');if(b)$('#'+b.dataset.go).scrollIntoView()};
+const chart=rows=>`<table class="chart"><tr><th>Step</th>${rows[0][1].map((x,i)=>`<th>${i+1}</th>`).join('')}</tr>${rows.slice(1).map(([l,c])=>`<tr><td>${l}</td>${c.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const B=Array(16).fill('');
+$('#blank').innerHTML=chart(['Step','Timing','Note','Octave','Accent','Slide'].map(l=>[l,B])).replace('class="chart"','class="chart blank" style="min-width:640px"');
+
+/* ---------- cheatsheet: [title, [[what, how, extra search words]]] ---------- */
+const SHEET=[
+['Playback',[
+ ['Start or stop',`${K('START/STOP')}`,'run'],
+ ['Back to normal mode',`${K('FUNCTION')}`,'exit leave pitch time'],
+ ['Speed',`TEMPO knob`,'bpm faster slower'],
+ ['Play a pattern',`MODE: PATTERN PLAY → GROUP knob → ${K('FUNCTION')} → ${K('1–8')} → ${K('A')}/${K('B')} → ${K('START/STOP')} <small>p.58</small>`,'load select recall'],
+ ['Queue the next pattern',`While playing, press another number or A/B. It changes when the loop ends.`,'switch live'],
+ ['Chain a range',`Hold one pattern button and press another: all patterns between play in order.`,'loop several link'],
+ ['Transpose live',`Hold ${K('PITCH MODE')}, press a key. Applies at the next restart.`,'key change']]],
+['Pattern writing',[
+ ['Get ready',`MODE: PATTERN WRITE → GROUP → ${K('FUNCTION')} → number → A/B <small>p.56</small>`,'create new'],
+ ['Erase a pattern',`Hold its number, press ${K('CLEAR')}`,'delete wipe reset'],
+ ['Set length (max 16)',`Hold ${K('FUNCTION')}, press ${K('STEP')} once per step`,'steps bars short'],
+ ['Enter notes',`${K('PITCH MODE')}, play keys`,'pitch melody'],
+ ['Octave down / up',`Hold ${K('DOWN')} or ${K('UP')} while pressing the note`,'transpose higher lower'],
+ ['Enter rhythm',`${K('TIME MODE')}: ${K('9')} note, ${K('0')} tie, ${K('100')} rest`,'timing long hold silence gap'],
+ ['Tap rhythm',`${K('FUNCTION')} → ${K('START/STOP')} → ${K('CLEAR')} → tap ${K('TAP')}`,'metronome click live record']]],
+['Checking and editing',[
+ ['Hear notes one by one',`${K('PITCH MODE')}, then ${K('WRITE/NEXT')}`,'step review'],
+ ['Change a note',`${K('BACK')}, then press the new key`,'fix wrong correct'],
+ ['Accent / slide',`In PITCH MODE, hold ${K('WRITE/NEXT')} on the note, press ${K('ACCENT')}/${K('SLIDE')}. Again removes it.`,'glide portamento loud'],
+ ['Check rhythm',`${K('TIME MODE')}, ${K('WRITE/NEXT')}, watch the lights`,'timing'],
+ ['Change rhythm',`Press ${K('TIME MODE')} and enter all steps again`,'timing redo']]],
+['Community-reported functions '+C,[
+ ['Random pattern',`${K('CLEAR')} + ${K('START/STOP')} in PATTERN WRITE`,'rand dice generate'],
+ ['Copy pattern',`${K('FUNCTION')} + ${K('COPY')} (G♯) in PATTERN WRITE`,'duplicate'],
+ ['Paste pattern',`Select the target, then ${K('FUNCTION')} + ${K('PASTE')} (A♯)`,'duplicate'],
+ ['Triplets',`${K('FUNCTION')} + ${K('0')} (triplet) in PATTERN WRITE. Reports suggest going back means clearing the pattern, so treat it as one-way.`,'shuffle 3']]],
+['Tracks',[
+ ['Which patterns?',`Tracks 1–2 use group I, 3–4 group II, 5–6 group III, 7 group IV <small>p.20</small>`,'song'],
+ ['Write a track',`MODE: TRACK WRITE → pick track → ${K('CLEAR')} → ${K('START/STOP')}. Then choose pattern → ${K('WRITE/NEXT')}, repeat. <small>p.58–59</small>`,'song create arrange'],
+ ['Transpose an entry',`Hold ${K('PITCH MODE')} + key before ${K('WRITE/NEXT')}`,'key change'],
+ ['Finish a track',`On the last pattern press ${K('CLEAR')}, then ${K('WRITE/NEXT')}, then ${K('START/STOP')}`,'end save'],
+ ['Play a track',`MODE: TRACK PLAY → pick track → ${K('CLEAR')} → ${K('START/STOP')}`,'song'],
+ ['Delete the 3rd entry',`TRACK WRITE: ${K('FUNCTION')} + ${K('3')}, then ${K('FUNCTION')} + ${K('DEL')} (C♯)`,'remove'],
+ ['Insert before the 5th',`TRACK WRITE: ${K('FUNCTION')} + ${K('5')}, ${K('FUNCTION')} + ${K('INS')} (D♯), choose the pattern, ${K('WRITE/NEXT')} to store`,'add']]],
+['Sound controls',[
+ ['Brighter / darker','CUTOFF','filter'],
+ ['Resonant emphasis','RESONANCE','acid squelch'],
+ ['Filter sweep per note','ENVELOPE (how much) and DECAY (how long)','filter pluck'],
+ ['Accent strength','ACCENT knob, on accented notes only','loud'],
+ ['Waveform','WAVEFORM: saw or square','pulse sawtooth'],
+ ['Distortion','DISTORTION switch on, then DISTORTION, TONE, LEVEL','drive overdrive'],
+ ['Loudness','VOLUME','headphones']]],
+['Tuning, sync and connections',[
+ ['Tune to A',`PATTERN PLAY: hold ${K('PITCH MODE')} and press ${K('6 / A')}. Each ${K('WRITE/NEXT')} sounds it; turn TUNE to 220 Hz. Warm up 15 min first. <small>p.38</small>`,'tuning pitch'],
+ ['Clock settings',`Stop, press ${K('FUNCTION')}, then ${K('BACK')} + ${K('WRITE/NEXT')}. You have about 3 s. <small>p.38</small>`,'sync midi external'],
+ ['Clock source',`Keys 1–4: INT, MIDI, USB, TRIG. Leave on INT unless using an external clock, or it will not play.`,'sync slave will not start no sound'],
+ ['Clock rate',`Keys 5–8: 1PPS, 2PPQ, 24PPQ, 48PPQ (24 or 48 recommended)`,'sync ppqn'],
+ ['Computer',`USB type B, class-compliant MIDI, no driver <small>p.38</small>`,'daw mac windows']]],
+['Troubleshooting',[
+ ['No sound after writing notes',`Rhythm is probably empty. Enter it in TIME MODE.`,'silent'],
+ ['START does nothing',`Set clock source back to INT.`,'stuck not playing'],
+ ['Silent while entering rhythm',`Normal in TIME MODE.`,'quiet'],
+ ['Distortion knobs do nothing',`Turn the DISTORTION switch ON.`,'drive'],
+ ['CLEAR erased something',`Play from PATTERN PLAY, not PATTERN WRITE.`,'protect accident']]]];
+$('#cards').innerHTML=SHEET.map(([h,rows],i)=>`<div class="card"><h3>${h}</h3><table>${rows.map((r,j)=>`<tr id="s${i}-${j}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('');
+
+/* ---------- panel map ---------- */
+$('#mscroll').innerHTML=panel();
+$('#ctable').innerHTML=CTL.map(c=>`<tr id="c-${c[0]}"><td>${c[1]}<div class="note">${c[3]}</div></td><td>${c[2]}</td></tr>`).join('');
+$('#rear').innerHTML=[['OUTPUT','1/4" line output'],['MIDI OUT/THRU','5-pin DIN'],['MIDI IN','5-pin DIN'],['USB','Type B, MIDI in and out'],['POWER','Push button'],['DC INPUT','9 V DC, supplied adapter only']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'<tr><td colspan="2" class="note">From the playing position the order is mirrored, so power is on your left.</td></tr>';
+function pick(id){
+ const c=BY[id];
+ document.querySelectorAll('#mscroll .c').forEach(e=>{e.classList.toggle('press',e.dataset.id===id);e.classList.toggle('sel',e.dataset.id===id)});
+ $('#info').innerHTML=`<h3>${c[1]}</h3><p>${c[2]}</p><p class="note">${c[3]}</p>`;
+}
+document.querySelectorAll('#mscroll .c').forEach(e=>{e.setAttribute('tabindex',0);e.setAttribute('role','button');e.onclick=()=>pick(e.dataset.id);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick(e.dataset.id)}}});
+
+/* ---------- tabs and search ---------- */
+const TABS=['make','sheet','map'];
+let tab='make';
+function open(t){
+ tab=t;$('#q').value='';$('#results').hidden=true;
+ TABS.forEach(x=>$('#'+x).hidden=x!==t);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){open(b.dataset.tab);history.replaceState(null,'','#'+tab);scrollTo(0,0)}};
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+const INDEX=[];
+SHEET.forEach(([h,rows],i)=>rows.forEach((r,j)=>INDEX.push({where:'Cheatsheet · '+plain(h),title:r[0],body:r[1],extra:r[2],go:()=>{open('sheet');flash('#s'+i+'-'+j)}})));
+[...PARTS,...OTHER].forEach(p=>p.rows.forEach((r,i)=>INDEX.push({where:'Pattern programming · '+plain(p.title),title:'Step '+(i+1),body:r[0]+'<br>'+r[1],extra:p.title,go:()=>{open('make');flash('#'+p.id+'-'+i)}})));
+CTL.forEach(c=>INDEX.push({where:'Panel layout',title:c[1],body:c[2],extra:c[3],go:()=>{open('map');pick(c[0]);flash('#info',true)}}));
+function flash(sel,noflash){const e=$(sel);e.scrollIntoView({block:'start'});if(!noflash){e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1600)}}
+let found=[];
+$('#q').oninput=()=>{
+ const words=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ if(!words.length){open(tab);return}
+ TABS.forEach(x=>$('#'+x).hidden=true);$('#results').hidden=false;
+ found=INDEX.filter(e=>{const s=plain(e.title+' '+e.body+' '+e.extra).toLowerCase();return words.every(w=>s.includes(w))});
+ $('#results').innerHTML=`<p>${found.length} result${found.length===1?'':'s'}</p>`+found.map((e,i)=>`<div class="card" data-i="${i}" tabindex="0"><div class="note">${e.where}</div><b>${e.title}</b><div>${e.body}</div></div>`).join('');
+ scrollTo(0,0);
+};
+$('#results').onclick=e=>{const c=e.target.closest('.card');if(c)found[c.dataset.i].go()};
+$('#results').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+$('#q').onkeydown=e=>{if(e.key==='Escape')open(tab);if(e.key==='Enter'&&found[0])found[0].go()};
+const fromHash=()=>open(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'make');
+addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body>
+</html>

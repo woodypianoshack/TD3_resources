@@ -109,8 +109,10 @@ before relying on a guess.
 
 - **RAND** (line joining CLEAR and START/STOP): not in the guide. Sweetwater's TD-3 getting started article says
   pressing both together makes a random pattern. Not yet tried on this unit.
-- **CH, COPY, PASTE** (black keys F#, G#, A#): not mentioned.
-- **TRIPLET** (button 0): named, but no steps given.
+- **CH, COPY, PASTE** (black keys F#, G#, A#): not mentioned. Community guides (e.g. joit.de, for the TD-3-MO)
+  copy with FUNCTION + COPY and paste with FUNCTION + PASTE in PATTERN WRITE. Untested.
+- **TRIPLET** (button 0): named, but no steps given. Community reports say FUNCTION + 0 in PATTERN WRITE, and
+  that going back means clearing the pattern. Untested.
 - **BAR** (under FUNCTION), **D.C., D.S., segno** and the 9 / 0 / 100 / 200 numbering: not explained. The
   numbers look like bar-number entry for tracks.
 - The guide's step for an accent or slide on the last note of a pattern (p.58, steps 27-29) is garbled: it
