@@ -1,0 +1,8 @@
+# Manufacturer manuals, panel pictures and conversions (copyrighted, local only): never commit
+reference/
+*.pdf
+
+# Local files
+.claude/settings.local.json
+.DS_Store
+__pycache__/
